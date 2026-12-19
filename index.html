@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
 <title>Вишлист Насти</title>
-<meta name="description" content="47 идей подарков для Насти — по категориям, с фото-референсами, ссылками и артикулами." />
+<meta name="description" content="52 идеи подарков для Насти — с фото, ссылками, артикулами и онлайн-бронью для друзей." />
 <meta property="og:title" content="Вишлист Насти" />
-<meta property="og:description" content="Собрала всё в одном месте: украшения, косметика, ароматы, книги, уют для дома — с фото и артикулами." />
+<meta property="og:description" content="Собрала всё в одном месте: украшения, косметика, ароматы, книги, уют для дома — можно сразу забронировать подарок, чтобы не повториться." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%23f6d0dc'/%3E%3Cstop offset='100%25' stop-color='%239b4f6b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +22,7 @@
   --mut:rgba(239,208,219,.74);
   --mut2:rgba(239,208,219,.50);
   --glass:rgba(42,24,34,.62);
+  --glass-hi:rgba(56,31,45,.92);
   --glass-soft:rgba(255,226,236,.06);
   --glass-hover:rgba(255,226,236,.11);
   --bd:rgba(247,214,226,.16);
@@ -30,6 +31,9 @@
   --acc-hi:#f6d2de;
   --acc-pill:rgba(226,156,178,.18);
   --gold:#f8e4a8;
+  --mint:#9fd4be;
+  --mint-bg:rgba(159,212,190,.14);
+  --mint-bd:rgba(159,212,190,.36);
   --shadow:0 18px 46px rgba(10,3,8,.42);
   --inset:inset 0 1px 0 rgba(255,238,244,.15);
   --r-xl:24px;
@@ -45,6 +49,7 @@
   --mut:#6f4f5e;
   --mut2:rgba(111,79,94,.65);
   --glass:rgba(255,250,252,.78);
+  --glass-hi:rgba(255,250,252,.97);
   --glass-soft:rgba(165,98,123,.06);
   --glass-hover:rgba(165,98,123,.12);
   --bd:rgba(148,84,108,.18);
@@ -53,6 +58,9 @@
   --acc-hi:#9c4967;
   --acc-pill:rgba(185,100,130,.13);
   --gold:#9e6a23;
+  --mint:#2e7b5e;
+  --mint-bg:rgba(46,123,94,.11);
+  --mint-bd:rgba(46,123,94,.32);
   --shadow:0 16px 40px rgba(92,42,64,.12);
   --inset:inset 0 1px 0 rgba(255,255,255,.85);
 }
@@ -99,9 +107,7 @@ button{cursor:pointer}
 }
 
 /* Header */
-.hero{
-  border-radius:var(--r-xl);padding:24px 24px 20px;margin-bottom:18px;
-}
+.hero{border-radius:var(--r-xl);padding:24px 24px 20px;margin-bottom:18px}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px}
 .orb{
@@ -110,14 +116,26 @@ button{cursor:pointer}
   color:#2b101b;font-weight:800;font-size:20px;box-shadow:0 8px 22px rgba(214,136,161,.32);
 }
 h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.sub{margin:5px 0 0;font-size:14px;color:var(--mut);max-width:640px}
+.sub{margin:5px 0 0;font-size:14px;color:var(--mut);max-width:660px}
+.top-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .theme-btn{
   padding:8px 14px;border-radius:999px;border:1px solid var(--bd);
   background:var(--glass-soft);color:var(--tx);font-size:13px;font-weight:600;transition:.16s;
 }
 .theme-btn:hover{border-color:var(--bd-hi);background:var(--glass-hover)}
 
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.sync-bar{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+  padding:6px 12px;border-radius:999px;background:var(--glass-soft);border:1px solid var(--bd);
+  font-size:12.5px;color:var(--mut);
+}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.sync-dot.err{background:#e59494;box-shadow:none}
+.sync-refresh{
+  border:none;background:transparent;color:var(--acc-hi);font-weight:700;padding:0 4px;font-size:13px;
+}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .search{
   flex:1 1 240px;min-width:200px;padding:10px 15px;border-radius:999px;
   border:1px solid var(--bd);background:var(--glass-soft);color:var(--tx);outline:none;font-size:14px;
@@ -131,6 +149,7 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
 .chip:hover{color:var(--tx);border-color:var(--bd-hi)}
 .chip.on{background:var(--acc-pill);color:var(--acc-hi);border-color:var(--acc)}
 .chip.star.on{background:rgba(248,228,168,.16);color:var(--gold);border-color:rgba(248,228,168,.42)}
+.chip.free.on{background:var(--mint-bg);color:var(--mint);border-color:var(--mint-bd)}
 
 /* Grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
@@ -149,13 +168,18 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
 }
 .item:hover{border-color:var(--bd-hi);background:var(--glass-hover)}
 .item.prio{
-  border-color:rgba(248,228,168,.38);
-  background:linear-gradient(135deg,rgba(248,228,168,.09),var(--glass-soft));
+  border-color:rgba(248,228,168,.42);
+  background:linear-gradient(135deg,rgba(248,228,168,.10),var(--glass-soft));
 }
 [data-theme="silk"] .item.prio{
-  border-color:rgba(158,106,35,.30);
-  background:linear-gradient(135deg,rgba(232,195,120,.16),var(--glass-soft));
+  border-color:rgba(158,106,35,.32);
+  background:linear-gradient(135deg,rgba(232,195,120,.18),var(--glass-soft));
 }
+.item.booked{opacity:.60}
+.item.booked .name{text-decoration:line-through;text-decoration-color:var(--mut2)}
+.item.mine{opacity:1;border-color:var(--mint-bd);background:linear-gradient(135deg,var(--mint-bg),var(--glass-soft))}
+.item.mine .name{text-decoration:none}
+
 .thumb{
   width:64px;height:80px;border-radius:11px;object-fit:cover;flex:none;
   border:1px solid var(--bd);cursor:zoom-in;background:#120a0f;transition:transform .2s var(--ease);
@@ -189,9 +213,74 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
 }
 .copy-btn:hover{color:var(--tx);border-color:var(--bd-hi);background:var(--glass-soft)}
 
+/* Booking buttons */
+.book-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.book-btn{
+  padding:5px 12px;border-radius:999px;border:1px solid var(--acc);
+  background:var(--acc-pill);color:var(--acc-hi);font-size:12px;font-weight:700;transition:.16s;
+}
+.book-btn:hover{background:var(--acc);color:#1f0f17}
+[data-theme="silk"] .book-btn:hover{color:#fff}
+.book-btn.mine{
+  border-color:var(--mint-bd);background:var(--mint-bg);color:var(--mint);
+}
+.book-btn.mine:hover{background:rgba(229,148,148,.18);border-color:rgba(229,148,148,.45);color:#f3b0b0}
+.booked-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid var(--bd);color:var(--mut);
+  font-size:12px;font-weight:700;
+}
+[data-theme="silk"] .booked-badge{background:rgba(111,79,94,.09)}
+.unbook-link{
+  border:none;background:transparent;color:var(--mut2);font-size:11.5px;
+  text-decoration:underline;text-underline-offset:2px;padding:2px 4px;
+}
+.unbook-link:hover{color:var(--acc-hi)}
+
+/* Booking Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:80;background:rgba(10,5,9,.72);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:min(440px,100%);border-radius:22px;padding:22px;
+  background:var(--glass-hi);border:1px solid var(--bd-hi);box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.modal h3{margin:0;font-size:18px;font-weight:800;line-height:1.25}
+.modal-x{
+  width:32px;height:32px;border-radius:999px;border:1px solid var(--bd);
+  background:var(--glass-soft);color:var(--tx);font-size:18px;flex:none;
+}
+.modal-item{
+  margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--glass-soft);
+  border:1px solid var(--bd);font-size:13.5px;font-weight:700;color:var(--acc-hi);
+}
+.field{display:block;margin-top:12px;font-size:12.5px;color:var(--mut)}
+.field input{
+  width:100%;margin-top:5px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--bd);background:var(--glass-soft);color:var(--tx);outline:none;font-size:14px;
+}
+.field input:focus{border-color:var(--acc)}
+.modal-hint{margin:10px 0 0;font-size:12px;color:var(--mut2);line-height:1.45}
+.modal-acts{display:flex;gap:8px;margin-top:16px}
+.btn-pri{
+  flex:1;padding:10px 16px;border-radius:999px;border:none;
+  background:linear-gradient(135deg,var(--acc-hi),var(--acc));color:#26101a;
+  font-size:14px;font-weight:800;transition:.16s;
+}
+[data-theme="silk"] .btn-pri{background:linear-gradient(135deg,var(--acc),var(--acc-hi));color:#fff}
+.btn-pri:disabled{opacity:.55;cursor:wait}
+.btn-sec{
+  padding:10px 14px;border-radius:999px;border:1px solid var(--bd);
+  background:transparent;color:var(--mut);font-size:13.5px;font-weight:700;
+}
+
 /* Lightbox */
 .lb{
-  position:fixed;inset:0;z-index:70;background:rgba(10,5,9,.88);
+  position:fixed;inset:0;z-index:75;background:rgba(10,5,9,.88);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;
 }
@@ -214,14 +303,12 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(18px);
   background:linear-gradient(135deg,#fff6f9,#f3ccd8);color:#4c1b30;
   padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;
-  opacity:0;transition:.24s var(--ease);pointer-events:none;z-index:90;
+  opacity:0;transition:.24s var(--ease);pointer-events:none;z-index:95;
   box-shadow:0 12px 32px rgba(10,3,8,.38);
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:860px){
-  .grid{grid-template-columns:1fr}
-}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
 @media(max-width:520px){
   .wrap{padding:14px 12px 64px}
   .hero{padding:18px 16px}
@@ -242,10 +329,18 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
         <div class="orb">Н</div>
         <div>
           <h1>Вишлист Насти</h1>
-          <p class="sub">Собрала всё в одном месте, чтобы не ломать голову с подарком. Звёздочкой ★ отмечены главные мечты, на фото можно нажать для увеличения, а артикулы копируются в один клик.</p>
+          <p class="sub">Выбирай любую идею и нажимай «Забронировать» — остальные друзья сразу увидят, что подарок занят (имя указывать необязательно, чтобы сохранить сюрприз). На фото можно нажать для увеличения.</p>
         </div>
       </div>
-      <button class="theme-btn" id="themeBtn">Светлая тема</button>
+      <div class="top-acts">
+        <button class="theme-btn" id="themeBtn">Светлая тема</button>
+      </div>
+    </div>
+
+    <div class="sync-bar" id="syncBar">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncTxt">Загружаю статус броней…</span>
+      <button class="sync-refresh" id="syncBtn" title="Обновить брони">↻</button>
     </div>
 
     <div class="controls">
@@ -255,9 +350,44 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
   </header>
 
   <main class="grid" id="grid"></main>
-  <footer class="foot">Обновлено в декабре 2026 · можно выбрать любую идею или вдохновиться вайбом</footer>
+  <footer class="foot">Обновлено в декабре 2026 · брони синхронизируются между всеми друзьями</footer>
 </div>
 
+<!-- Booking Modal -->
+<div class="modal-bg" id="bookModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="bmTitle">Забронировать подарок</h3>
+      <button class="modal-x" id="bmClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-item" id="bmItem"></div>
+    <form id="bmForm">
+      <div id="bmBookFields">
+        <label class="field">
+          Пометка для других друзей (необязательно)
+          <input type="text" id="bmLabel" maxlength="40" placeholder="Оставь пустым, чтобы был сюрприз" autocomplete="off" />
+        </label>
+        <label class="field">
+          Кодовое слово для снятия (необязательно)
+          <input type="text" id="bmPin" maxlength="20" placeholder="Например: 1234 — если передумаешь с другого телефона" autocomplete="off" />
+        </label>
+        <p class="modal-hint">Твой браузер запомнит бронь автоматически — с этого устройства снять её можно в один клик.</p>
+      </div>
+      <div id="bmUnbookFields" style="display:none">
+        <label class="field">
+          Введи кодовое слово, которое указывал при брони
+          <input type="text" id="bmCheckPin" maxlength="20" placeholder="Кодовое слово" autocomplete="off" />
+        </label>
+      </div>
+      <div class="modal-acts">
+        <button type="submit" class="btn-pri" id="bmSubmit">Забронировать</button>
+        <button type="button" class="btn-sec" id="bmCancel">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lightbox -->
 <div class="lb" id="lb">
   <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
   <img id="lbImg" src="" alt="" />
@@ -266,19 +396,50 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
 <div class="toast" id="toast"></div>
 
 <script>
-const DATA = {"cats": ["Украшения и аксессуары", "Косметика и уход", "Волосы и маникюр", "Ароматы", "Одежда и обувь", "Книги и отдых", "Дом, тело и уют"], "items": [{"cat": "Украшения и аксессуары", "name": "Сумка Cultivator", "note": "Минималистичная архитектурная форма", "prio": true}, {"cat": "Украшения и аксессуары", "name": "Часики-браслет — Vivienne Westwood", "note": "Изящный винтажно-гранжевый акцент", "prio": true, "img": "vw-watch.jpg"}, {"cat": "Украшения и аксессуары", "name": "Otoro Design — локет", "note": "Необычное скульптурное украшение-медальон", "price": "~11 900 ₽", "img": "otoro-locket.jpg"}, {"cat": "Украшения и аксессуары", "name": "Украшения — Achevo", "note": "Браслеты, серьги, подвески в альт/гранж эстетике", "img": "achevo.jpg"}, {"cat": "Украшения и аксессуары", "name": "Sonika (son'1111ka) — необычные аксессуары", "note": "Локальный бренд нестандартных аксессуаров", "img": "sonika-acc.jpg"}, {"cat": "Украшения и аксессуары", "name": "Гранж-заколки — Esjo", "note": "В том числе заколка-звёздочка", "img": "esjo-clips.jpg"}, {"cat": "Украшения и аксессуары", "name": "annbkr.com — крабик, кошелёк-портмоне, косметичка", "note": "Крабик 1 500 ₽ · портмоне 2 200 ₽", "price": "1 500–2 200 ₽", "link": "https://annbkr.com", "img": "annbkr.jpg"}, {"cat": "Украшения и аксессуары", "name": "Хендмейд брелок от @amene.relique", "note": "ТГ «аминка лепит» — кастомный обвес на сумку", "img": "keychain.jpg"}, {"cat": "Украшения и аксессуары", "name": "Портсигар для мелочей", "note": "Для резинок, бальзама, колец и мелочей в сумку", "code": "Ali 1005010813476839"}, {"cat": "Украшения и аксессуары", "name": "Украшения (колечки, ожерелья, браслеты)", "note": "Серебро / сталь, лаконичные или необычные формы"}, {"cat": "Косметика и уход", "name": "Тонер для губ Kate Tokyo Lip Monster Color Toner — 1115", "note": "Уводит естественный оттенок губ в холодный", "prio": true, "img": "kate-tokyo.jpg"}, {"cat": "Косметика и уход", "name": "Масло для губ Rom&nd Juicy Flash Lip Oil — 10 Soy Grape", "note": "Холодный лиловый, аромат винограда и соевого молока", "prio": true, "img": "romand-soy-grape.jpg"}, {"cat": "Косметика и уход", "name": "Косметика (помады, тени, пудра)", "note": "Холодные пыльные оттенки и сияющие спарклы"}, {"cat": "Косметика и уход", "name": "Спонж для макияжа", "note": "Мягкий, идеально в паре с вентилируемым кейсом"}, {"cat": "Косметика и уход", "name": "Кисти для макияжа", "note": "В том числе силиконовые мини-кисти для губ и румян"}, {"cat": "Косметика и уход", "name": "Мочалка-варежка кесе", "note": "Для мягкого домашнего пилинга"}, {"cat": "Косметика и уход", "name": "Чёрное мыло бельди", "note": "Классическая пара к варежке кесе (эвкалипт / травы)"}, {"cat": "Волосы и маникюр", "name": "Маленький ручной УФ-фонарик для сушки ногтей", "note": "Компактный, для гель-лаков и гелевых полосок"}, {"cat": "Волосы и маникюр", "name": "Лаки для ногтей", "note": "Для аккуратного домашнего маникюра"}, {"cat": "Волосы и маникюр", "name": "Крем-гель для удаления кутикулы Eveline", "note": "Работает за 40 секунд", "price": "~160 ₽"}, {"cat": "Волосы и маникюр", "name": "Пластиковая палочка для кутикулы", "note": "Не разбухает от ремувера в отличие от деревянной"}, {"cat": "Волосы и маникюр", "name": "Большие бигуди для укладки", "note": "Для прикорневого объёма"}, {"cat": "Волосы и маникюр", "name": "Средства для укладки волос", "note": "Спрей для прикорневого объёма и термозащита"}, {"cat": "Волосы и маникюр", "name": "Продуваемая (скелетная) расчёска без задней стенки", "note": "Удобно сушить феном и поднимать объём у корней"}, {"cat": "Волосы и маникюр", "name": "Шёлковые резинки", "note": "Мягкие, без заломов на волосах"}, {"cat": "Ароматы", "name": "Духи The Act «25-й час»", "note": "Чистый, тёплый, уютный аромат", "prio": true}, {"cat": "Ароматы", "name": "Zarkoperfume — The Muse (EDP)", "note": "Холодный аромат чистоты на тёплую погоду", "img": "zarko-muse.jpg"}, {"cat": "Ароматы", "name": "CLEAN Reserve — Rain (watery musk, EDP)", "note": "Водный мускус, лёгкий и свежий", "img": "clean-rain.jpg"}, {"cat": "Ароматы", "name": "Саше для одежды", "note": "Для приятного спокойного аромата в шкафу"}, {"cat": "Одежда и обувь", "name": "Джинсовая юбка с силуэтом «русалочка»", "note": "Альт/винтажный крой", "img": "mermaid-skirt.jpg"}, {"cat": "Одежда и обувь", "name": "Туфли слингбэки", "note": "Удобные и аккуратные, с Wildberries", "code": "WB 804756260", "price": "~1 500 ₽", "img": "slingbacks.jpg"}, {"cat": "Одежда и обувь", "name": "Пушистая кофточка слегка небрежного кроя", "note": "Мягкая уютная фактура", "img": "fluffy-top.jpg"}, {"cat": "Книги и отдых", "name": "Патриция Уилтшир — «Как нашли убийцу»", "note": "Записки палинолога и судмедэксперта", "prio": true}, {"cat": "Книги и отдых", "name": "Сью Блэк — «Всё, что остаётся»", "note": "Мемуары судебного антрополога"}, {"cat": "Книги и отдых", "name": "Вал Макдермид — «Анатомия преступления»", "note": "Научный нон-фикшн о методах криминалистики"}, {"cat": "Книги и отдых", "name": "Оливер Сакс — «Человек, который принял жену за шляпу»", "note": "Неврологические истории о том, как странно устроен мозг"}, {"cat": "Книги и отдых", "name": "Кенья Хара — «Дизайн дизайна»", "note": "Книга арт-директора MUJI о пустоте, материалах и эстетике вещей"}, {"cat": "Книги и отдых", "name": "Красивая книжка с судоку", "note": "Печатное эстетичное издание для спокойных вечеров"}, {"cat": "Дом, тело и уют", "name": "Металлическая ваза из стали — Sonika", "note": "Скульптурный стальной декор для комнаты", "img": "sonika-vase.jpg"}, {"cat": "Дом, тело и уют", "name": "Кастомная кукла Blythe (@dollmun1)", "note": "Коллекционная кастомная кукла / мини-ми", "img": "blythe-doll.jpg"}, {"cat": "Дом, тело и уют", "name": "Гуаша из нержавеющей стали", "note": "Холодный металл от утренних отёков, не бьётся и гигиеничнее камня"}, {"cat": "Дом, тело и уют", "name": "Коврик для фитнеса", "note": "Под пилатес и растяжку комфортнее толщиной 6–8 мм (TPE/каучук)"}, {"cat": "Дом, тело и уют", "name": "Органайзер на стол", "note": "Для аккуратного порядка на рабочем месте"}, {"cat": "Дом, тело и уют", "name": "Подушка-лапка на стул", "note": "Мягкая уютная подушка для работы за столом"}, {"cat": "Дом, тело и уют", "name": "Чили-крисп (Lao Gan Ma) + японская приправа фурикакэ", "note": "Вкусный азиатский чит-код для риса и болов"}, {"cat": "Дом, тело и уют", "name": "Паста Юдзу Кошо (Yuzu Kosho)", "note": "Японская остро-цитрусовая паста для супов, лапши и рыбы"}, {"cat": "Дом, тело и уют", "name": "Стеклянные порционные контейнеры с паровым клапаном", "note": "Для заготовок и разогрева в микроволновке без запаха пластика"}]};
+const DATA = {"cats": ["Украшения и аксессуары", "Косметика и уход", "Волосы и маникюр", "Ароматы", "Одежда и обувь", "Книги и отдых", "Дом, тело и уют"], "items": [{"id": "cultivator", "cat": "Украшения и аксессуары", "name": "Сумка Cultivator", "note": "Минималистичная архитектурная форма"}, {"id": "vw_watch", "cat": "Украшения и аксессуары", "name": "Часики-браслет — Vivienne Westwood", "note": "Изящный винтажно-гранжевый акцент", "img": "vw-watch.jpg"}, {"id": "argent_hp", "cat": "Украшения и аксессуары", "name": "Наушники ARGENT (проводные, хром)", "note": "Хромированные проводные наушники (уточнить нужный разъём: Type-C / Lightning / 3.5 мм)", "link": "https://argentaccs.com"}, {"id": "otoro", "cat": "Украшения и аксессуары", "name": "Otoro Design — локет", "note": "Необычное скульптурное украшение-медальон", "price": "~11 900 ₽", "img": "otoro-locket.jpg"}, {"id": "achevo", "cat": "Украшения и аксессуары", "name": "Украшения — Achevo", "note": "Браслеты, серьги, подвески в альт/гранж эстетике", "img": "achevo.jpg"}, {"id": "sonika_acc", "cat": "Украшения и аксессуары", "name": "Sonika (son'1111ka) — необычные аксессуары", "note": "Локальный бренд нестандартных аксессуаров", "img": "sonika-acc.jpg"}, {"id": "esjo", "cat": "Украшения и аксессуары", "name": "Гранж-заколки — Esjo", "note": "В том числе заколка-звёздочка", "img": "esjo-clips.jpg"}, {"id": "annbkr", "cat": "Украшения и аксессуары", "name": "annbkr.com — крабик, кошелёк-портмоне, косметичка", "note": "Крабик 1 500 ₽ · портмоне 2 200 ₽", "price": "1 500–2 200 ₽", "link": "https://annbkr.com", "img": "annbkr.jpg"}, {"id": "amene_key", "cat": "Украшения и аксессуары", "name": "Хендмейд брелок от @amene.relique", "note": "ТГ «аминка лепит» — кастомный обвес на сумку", "img": "keychain.jpg"}, {"id": "portcigar", "cat": "Украшения и аксессуары", "name": "Портсигар для мелочей", "note": "Для резинок, бальзама, колец и мелочей в сумку", "code": "Ali 1005010813476839"}, {"id": "jewelry_base", "cat": "Украшения и аксессуары", "name": "Украшения (колечки, ожерелья, браслеты)", "note": "Серебро / сталь, лаконичные или необычные формы"}, {"id": "lilac_spike", "cat": "Косметика и уход", "name": "Румяна-суфле кремовые 3в1 Lilac Spike (лиловый, 4,5 г)", "note": "Для лица, губ и век — холодный лиловый", "code": "Ozon 6013340413", "link": "https://www.ozon.ru/product/rumyana-sufle-kremovye-3v1-dlya-litsa-gub-i-vek-lilac-spike-lilovyy-4-5-g-6013340413/"}, {"id": "afflano", "cat": "Косметика и уход", "name": "Палетка теней Afflano Matte Nude Neutral", "note": "Базовые нейтральные матовые и тауповые оттенки"}, {"id": "estrade_208", "cat": "Косметика и уход", "name": "Скульптор Estrade Mon Secret — оттенок 208 («Канада»)", "note": "Холодный серо-коричневый оттенок без рыжины"}, {"id": "shu_03", "cat": "Косметика и уход", "name": "Карандаш для глаз SHU Eye Sketch — оттенок 03 («Капучино»)", "note": "Стойкий кремовый карандаш для мягких стрелок"}, {"id": "kate_1115", "cat": "Косметика и уход", "name": "Тонер для губ Kate Tokyo Lip Monster Color Toner — 1115", "note": "Уводит естественный оттенок губ в холодный", "img": "kate-tokyo.jpg"}, {"id": "romand_10", "cat": "Косметика и уход", "name": "Масло для губ Rom&nd Juicy Flash Lip Oil — 10 Soy Grape", "note": "Холодный лиловый, аромат винограда и соевого молока", "img": "romand-soy-grape.jpg"}, {"id": "makeup_base", "cat": "Косметика и уход", "name": "Косметика (помады, тени, пудра)", "note": "Холодные пыльные оттенки и сияющие спарклы"}, {"id": "sponge", "cat": "Косметика и уход", "name": "Спонж для макияжа", "note": "Мягкий, идеально в паре с вентилируемым кейсом"}, {"id": "brushes", "cat": "Косметика и уход", "name": "Кисти для макияжа", "note": "В том числе силиконовые мини-кисти для губ и румян"}, {"id": "kese", "cat": "Косметика и уход", "name": "Мочалка-варежка кесе", "note": "Для мягкого домашнего пилинга"}, {"id": "beldi", "cat": "Косметика и уход", "name": "Чёрное мыло бельди", "note": "Классическая пара к варежке кесе (эвкалипт / травы)"}, {"id": "uv_lamp", "cat": "Волосы и маникюр", "name": "Маленький ручной УФ-фонарик для сушки ногтей", "note": "Компактный, для гель-лаков и гелевых полосок"}, {"id": "nail_polish", "cat": "Волосы и маникюр", "name": "Лаки для ногтей", "note": "Для аккуратного домашнего маникюра"}, {"id": "eveline", "cat": "Волосы и маникюр", "name": "Крем-гель для удаления кутикулы Eveline", "note": "Работает за 40 секунд", "price": "~160 ₽"}, {"id": "plastic_stick", "cat": "Волосы и маникюр", "name": "Пластиковая палочка для кутикулы", "note": "Не разбухает от ремувера в отличие от деревянной"}, {"id": "rollers", "cat": "Волосы и маникюр", "name": "Большие бигуди для укладки", "note": "Для прикорневого объёма"}, {"id": "hair_styling", "cat": "Волосы и маникюр", "name": "Средства для укладки волос", "note": "Спрей для прикорневого объёма и термозащита"}, {"id": "vent_brush", "cat": "Волосы и маникюр", "name": "Продуваемая (скелетная) расчёска без задней стенки", "note": "Удобно сушить феном и поднимать объём у корней"}, {"id": "silk_scrunchie", "cat": "Волосы и маникюр", "name": "Шёлковые резинки", "note": "Мягкие, без заломов на волосах"}, {"id": "act_25", "cat": "Ароматы", "name": "Духи The Act «25-й час»", "note": "Чистый, тёплый, уютный аромат", "prio": true}, {"id": "zarko_muse", "cat": "Ароматы", "name": "Zarkoperfume — The Muse (EDP)", "note": "Холодный аромат чистоты на тёплую погоду", "img": "zarko-muse.jpg"}, {"id": "clean_rain", "cat": "Ароматы", "name": "CLEAN Reserve — Rain (watery musk, EDP)", "note": "Водный мускус, лёгкий и свежий", "img": "clean-rain.jpg"}, {"id": "sachet", "cat": "Ароматы", "name": "Саше для одежды", "note": "Для приятного спокойного аромата в шкафу"}, {"id": "mermaid_skirt", "cat": "Одежда и обувь", "name": "Джинсовая юбка с силуэтом «русалочка»", "note": "Альт/винтажный крой", "img": "mermaid-skirt.jpg"}, {"id": "slingbacks", "cat": "Одежда и обувь", "name": "Туфли слингбэки", "note": "Удобные и аккуратные, с Wildberries", "code": "WB 804756260", "price": "~1 500 ₽", "img": "slingbacks.jpg"}, {"id": "fluffy_top", "cat": "Одежда и обувь", "name": "Пушистая кофточка слегка небрежного кроя", "note": "Мягкая уютная фактура", "img": "fluffy-top.jpg"}, {"id": "wiltshire", "cat": "Книги и отдых", "name": "Патриция Уилтшир — «Как нашли убийцу»", "note": "Записки палинолога и судмедэксперта"}, {"id": "sue_black", "cat": "Книги и отдых", "name": "Сью Блэк — «Всё, что остаётся»", "note": "Мемуары судебного антрополога"}, {"id": "mcdermid", "cat": "Книги и отдых", "name": "Вал Макдермид — «Анатомия преступления»", "note": "Научный нон-фикшн о методах криминалистики"}, {"id": "sacks", "cat": "Книги и отдых", "name": "Оливер Сакс — «Человек, который принял жену за шляпу»", "note": "Неврологические истории о том, как странно устроен мозг"}, {"id": "kenya_hara", "cat": "Книги и отдых", "name": "Кенья Хара — «Дизайн дизайна»", "note": "Книга арт-директора MUJI о пустоте, материалах и эстетике вещей"}, {"id": "sudoku_yume", "cat": "Книги и отдых", "name": "Эстетичное судоку Yumemind (или похожее издание)", "note": "Карманное минималистичное издание без визуального шума (Yumemind, Sdk&Kshr «Клуб Судоку» или аналоги)", "link": "https://yumemind.ru"}, {"id": "sonika_vase", "cat": "Дом, тело и уют", "name": "Металлическая ваза из стали — Sonika", "note": "Скульптурный стальной декор для комнаты", "img": "sonika-vase.jpg"}, {"id": "blythe", "cat": "Дом, тело и уют", "name": "Кастомная кукла Blythe (@dollmun1)", "note": "Коллекционная кастомная кукла / мини-ми", "img": "blythe-doll.jpg"}, {"id": "steel_guasha", "cat": "Дом, тело и уют", "name": "Гуаша из нержавеющей стали", "note": "Холодный металл от утренних отёков, не бьётся и гигиеничнее камня"}, {"id": "fitness_mat", "cat": "Дом, тело и уют", "name": "Коврик для фитнеса", "note": "Под пилатес и растяжку комфортнее толщиной 6–8 мм (TPE/каучук)"}, {"id": "desk_org", "cat": "Дом, тело и уют", "name": "Органайзер на стол", "note": "Для аккуратного порядка на рабочем месте"}, {"id": "paw_cushion", "cat": "Дом, тело и уют", "name": "Подушка-лапка на стул", "note": "Мягкая уютная подушка для работы за столом"}, {"id": "chili_crisp", "cat": "Дом, тело и уют", "name": "Чили-крисп (Lao Gan Ma) + японская приправа фурикакэ", "note": "Вкусный азиатский чит-код для риса и болов"}, {"id": "yuzu_kosho", "cat": "Дом, тело и уют", "name": "Паста Юдзу Кошо (Yuzu Kosho)", "note": "Японская остро-цитрусовая паста для супов, лапши и рыбы"}, {"id": "glass_cont", "cat": "Дом, тело и уют", "name": "Стеклянные порционные контейнеры с паровым клапаном", "note": "Для заготовок и разогрева в микроволновке без запаха пластика"}], "api": "https://textdb.dev/api/data/nastya-wl-2026-b7f9a3e2c841"};
+const TOKEN_KEY = 'nastya-wl-friend-token-v1';
+const MY_BOOK_KEY = 'nastya-wl-my-bookings-v1';
+
+function getDeviceToken(){
+  let t = localStorage.getItem(TOKEN_KEY);
+  if(!t){
+    t = 'f_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem(TOKEN_KEY, t);
+  }
+  return t;
+}
+function getLocalMine(){
+  try{ return JSON.parse(localStorage.getItem(MY_BOOK_KEY) || '{}') }catch(e){ return {} }
+}
+function setLocalMine(obj){
+  try{ localStorage.setItem(MY_BOOK_KEY, JSON.stringify(obj)) }catch(e){}
+}
+function hashPin(s){
+  s = String(s || '').trim().toLowerCase();
+  if(!s) return '';
+  let h = 2166136261;
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+
 let state = {
   cat: 'Все',
-  onlyPrio: false,
+  mode: 'all', // 'all' | 'free' | 'prio'
   q: '',
-  theme: localStorage.getItem('nastya-public-wl-theme') || 'velvet'
+  theme: localStorage.getItem('nastya-public-wl-theme') || 'velvet',
+  bookings: {}, // { itemId: { by, tok, ph, at } }
+  online: true,
+  loading: true,
+  modalMode: 'book', // 'book' | 'unbook_pin'
+  modalItemId: ''
 };
+const DEVICE_TOKEN = getDeviceToken();
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function toast(msg){
   const t=document.getElementById('toast');
   t.textContent=msg;t.classList.add('show');
-  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2000);
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2400);
 }
 function copyText(txt,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -295,50 +456,132 @@ function applyTheme(){
   localStorage.setItem('nastya-public-wl-theme',state.theme);
 }
 
+/* ---------- Online Shared Booking Sync (textdb.dev) ---------- */
+function parseRemote(raw){
+  const txt = String(raw || '').trim();
+  if(!txt) return { bookings: {} };
+  const clean = txt.startsWith('j=') ? txt.slice(2) : txt.replace(/=$/, '');
+  try{
+    const obj = JSON.parse(clean);
+    return (obj && typeof obj === 'object' && obj.bookings) ? obj : { bookings: {} };
+  }catch(e){
+    return { bookings: {} };
+  }
+}
+async function fetchBookings(silent){
+  try{
+    const res = await fetch(DATA.api + '?_=' + Date.now(), { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = await res.text();
+    const parsed = parseRemote(txt);
+    state.bookings = parsed.bookings || {};
+    state.online = true;
+    state.loading = false;
+  }catch(e){
+    state.online = false;
+    state.loading = false;
+    if(!silent) toast('Не удалось обновить брони — проверь интернет');
+  }
+  renderSyncBar();
+  renderChips();
+  renderGrid();
+}
+async function saveBookingsRemote(nextBookings){
+  const body = new URLSearchParams({ j: JSON.stringify({ bookings: nextBookings }) });
+  const res = await fetch(DATA.api, { method: 'POST', body });
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  state.bookings = nextBookings;
+  state.online = true;
+}
+
+function isMine(itemId){
+  const b = state.bookings[itemId];
+  if(!b) return false;
+  const local = getLocalMine();
+  return b.tok === DEVICE_TOKEN || !!local[itemId];
+}
+
+function renderSyncBar(){
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncTxt');
+  const bookedN = DATA.items.filter(it => !!state.bookings[it.id]).length;
+  const freeN = DATA.items.length - bookedN;
+  if(state.loading){
+    dot.className = 'sync-dot';
+    txt.textContent = 'Загружаю статус броней…';
+  }else if(state.online){
+    dot.className = 'sync-dot';
+    txt.textContent = `Бронь онлайн · свободно ${freeN} из ${DATA.items.length}`;
+  }else{
+    dot.className = 'sync-dot err';
+    txt.textContent = 'Нет связи с сервером броней · нажми ↻';
+  }
+}
+
 function renderChips(){
-  const counts={};
-  let prioN=0;
+  const counts = {};
+  let prioN = 0, freeN = 0;
   DATA.items.forEach(it=>{
-    counts[it.cat]=(counts[it.cat]||0)+1;
-    if(it.prio)prioN++;
+    counts[it.cat] = (counts[it.cat] || 0) + 1;
+    if(it.prio) prioN++;
+    if(!state.bookings[it.id]) freeN++;
   });
-  let html=`<button class="chip ${state.cat==='Все'&&!state.onlyPrio?'on':''}" data-cat="Все">Все (${DATA.items.length})</button>`;
-  html+=`<button class="chip star ${state.onlyPrio?'on':''}" data-prio="1">★ Главные (${prioN})</button>`;
+  let html = `<button class="chip ${state.cat==='Все'&&state.mode==='all'?'on':''}" data-cat="Все">Все (${DATA.items.length})</button>`;
+  html += `<button class="chip free ${state.mode==='free'?'on':''}" data-mode="free">Свободные (${freeN})</button>`;
+  if(prioN) html += `<button class="chip star ${state.mode==='prio'?'on':''}" data-mode="prio">★ Главные (${prioN})</button>`;
   DATA.cats.forEach(c=>{
-    if(!counts[c])return;
-    html+=`<button class="chip ${state.cat===c&&!state.onlyPrio?'on':''}" data-cat="${esc(c)}">${esc(c)} (${counts[c]})</button>`;
+    if(!counts[c]) return;
+    html += `<button class="chip ${state.cat===c&&state.mode==='all'?'on':''}" data-cat="${esc(c)}">${esc(c)} (${counts[c]})</button>`;
   });
-  document.getElementById('catChips').innerHTML=html;
+  document.getElementById('catChips').innerHTML = html;
 }
 
 function renderGrid(){
-  const q=state.q.trim().toLowerCase();
-  const filtered=DATA.items.filter(it=>{
-    if(state.onlyPrio&&!it.prio)return false;
-    if(!state.onlyPrio&&state.cat!=='Все'&&it.cat!==state.cat)return false;
+  const q = state.q.trim().toLowerCase();
+  const filtered = DATA.items.filter(it=>{
+    if(state.mode === 'prio' && !it.prio) return false;
+    if(state.mode === 'free' && state.bookings[it.id]) return false;
+    if(state.cat !== 'Все' && it.cat !== state.cat) return false;
     if(q){
-      const blob=(it.name+' '+(it.note||'')+' '+(it.code||'')+' '+it.cat).toLowerCase();
-      if(!blob.includes(q))return false;
+      const blob = (it.name + ' ' + (it.note||'') + ' ' + (it.code||'') + ' ' + it.cat).toLowerCase();
+      if(!blob.includes(q)) return false;
     }
     return true;
   });
 
-  const grid=document.getElementById('grid');
+  const grid = document.getElementById('grid');
   if(!filtered.length){
-    grid.innerHTML='<div class="cat-card glass"><p class="sub" style="margin:0">Ничего не нашлось по этому запросу.</p></div>';
+    grid.innerHTML = '<div class="cat-card glass"><p class="sub" style="margin:0">По этим фильтрам пока ничего нет.</p></div>';
     return;
   }
 
-  const byCat={};
-  filtered.forEach(it=>{(byCat[it.cat]=byCat[it.cat]||[]).push(it)});
+  const byCat = {};
+  filtered.forEach(it => { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
 
-  grid.innerHTML=DATA.cats.filter(c=>byCat[c]&&byCat[c].length).map(c=>{
-    const arr=byCat[c].slice().sort((a,b)=>(b.prio?1:0)-(a.prio?1:0));
+  grid.innerHTML = DATA.cats.filter(c => byCat[c] && byCat[c].length).map(c=>{
+    const arr = byCat[c].slice().sort((a,b)=>{
+      const ab = !!state.bookings[a.id], bb = !!state.bookings[b.id];
+      if(ab !== bb) return ab ? 1 : -1;
+      return (b.prio ? 1 : 0) - (a.prio ? 1 : 0);
+    });
+    const freeInCat = arr.filter(x => !state.bookings[x.id]).length;
     return `<section class="cat-card glass">
-      <div class="cat-head"><h2>${esc(c)}</h2><span class="pill">${arr.length}</span></div>
+      <div class="cat-head"><h2>${esc(c)}</h2><span class="pill">${freeInCat} своб. из ${arr.length}</span></div>
       <div class="list">${arr.map(it=>{
-        const copyVal=it.code?`${it.name} (${it.code})`:it.name;
-        return `<article class="item ${it.prio?'prio':''}">
+        const b = state.bookings[it.id];
+        const mine = isMine(it.id);
+        const copyVal = it.code ? `${it.name} (${it.code})` : it.name;
+        let bookHtml = '';
+        if(!b){
+          bookHtml = `<button class="book-btn" data-book="${esc(it.id)}">Забронировать</button>`;
+        }else if(mine){
+          bookHtml = `<button class="book-btn mine" data-unbook-mine="${esc(it.id)}">✓ Твоя бронь · снять</button>` +
+            (b.by ? `<span class="booked-badge">${esc(b.by)}</span>` : '');
+        }else{
+          bookHtml = `<span class="booked-badge">Забронировано${b.by ? ' · ' + esc(b.by) : ''}</span>` +
+            (b.ph ? `<button class="unbook-link" data-unbook-pin="${esc(it.id)}">снять по коду</button>` : '');
+        }
+        return `<article class="item ${it.prio?'prio':''} ${b?'booked':''} ${mine?'mine':''}">
           ${it.img?`<img class="thumb" loading="lazy" src="img/${esc(it.img)}" alt="${esc(it.name)}" data-lb="img/${esc(it.img)}" data-cap="${esc(it.name)}" />`:''}
           <div class="body">
             <div class="title-row">
@@ -349,9 +592,10 @@ function renderGrid(){
             <div class="meta">
               ${it.price?`<span class="tag-price">${esc(it.price)}</span>`:''}
               ${it.code?`<button class="tag-code" data-copy="${esc(it.code)}" title="Скопировать артикул">${esc(it.code)}</button>`:''}
-              ${it.link?`<a class="tag-link" href="${esc(it.link)}" target="_blank" rel="noopener">сайт ↗</a>`:''}
+              ${it.link?`<a class="tag-link" href="${esc(it.link)}" target="_blank" rel="noopener">ссылка ↗</a>`:''}
               <button class="copy-btn" data-copy="${esc(copyVal)}">скопировать</button>
             </div>
+            <div class="book-row">${bookHtml}</div>
           </div>
         </article>`;
       }).join('')}</div>
@@ -359,35 +603,145 @@ function renderGrid(){
   }).join('');
 }
 
-document.getElementById('catChips').addEventListener('click',e=>{
-  const btn=e.target.closest('.chip');if(!btn)return;
-  if(btn.dataset.prio){state.onlyPrio=!state.onlyPrio;if(state.onlyPrio)state.cat='Все'}
-  else{state.onlyPrio=false;state.cat=btn.dataset.cat}
-  renderChips();renderGrid();
+/* ---------- Modal Logic ---------- */
+function openBookModal(itemId, mode){
+  const it = DATA.items.find(x => x.id === itemId);
+  if(!it) return;
+  state.modalItemId = itemId;
+  state.modalMode = mode;
+  document.getElementById('bmItem').textContent = it.name;
+  const isUnbook = mode === 'unbook_pin';
+  document.getElementById('bmTitle').textContent = isUnbook ? 'Снять бронь по коду' : 'Забронировать подарок';
+  document.getElementById('bmBookFields').style.display = isUnbook ? 'none' : '';
+  document.getElementById('bmUnbookFields').style.display = isUnbook ? '' : 'none';
+  document.getElementById('bmSubmit').textContent = isUnbook ? 'Снять бронь' : 'Забронировать';
+  document.getElementById('bmLabel').value = '';
+  document.getElementById('bmPin').value = '';
+  document.getElementById('bmCheckPin').value = '';
+  document.getElementById('bookModal').classList.add('open');
+}
+function closeBookModal(){
+  document.getElementById('bookModal').classList.remove('open');
+}
+
+document.getElementById('bmForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const btn = document.getElementById('bmSubmit');
+  btn.disabled = true;
+  try{
+    // Re-fetch latest bookings first to prevent race overwrites
+    const freshRes = await fetch(DATA.api + '?_=' + Date.now(), { cache: 'no-store' });
+    const latest = freshRes.ok ? (parseRemote(await freshRes.text()).bookings || {}) : Object.assign({}, state.bookings);
+    const id = state.modalItemId;
+
+    if(state.modalMode === 'book'){
+      if(latest[id]){
+        state.bookings = latest;
+        closeBookModal();
+        renderSyncBar(); renderChips(); renderGrid();
+        toast('Ой, этот подарок только что успел забронировать кто-то другой');
+        return;
+      }
+      const label = document.getElementById('bmLabel').value.trim().slice(0, 40);
+      const pin = document.getElementById('bmPin').value.trim();
+      latest[id] = { by: label, tok: DEVICE_TOKEN, ph: hashPin(pin), at: Date.now() };
+      await saveBookingsRemote(latest);
+      const mine = getLocalMine(); mine[id] = 1; setLocalMine(mine);
+      closeBookModal();
+      toast('Подарок забронирован за тобой!');
+    }else{
+      const cur = latest[id];
+      const entered = hashPin(document.getElementById('bmCheckPin').value);
+      if(!cur){
+        closeBookModal();
+        toast('Бронь уже снята');
+      }else if(cur.ph && cur.ph === entered){
+        delete latest[id];
+        await saveBookingsRemote(latest);
+        const mine = getLocalMine(); delete mine[id]; setLocalMine(mine);
+        closeBookModal();
+        toast('Бронь снята');
+      }else{
+        toast('Кодовое слово не подошло');
+        btn.disabled = false;
+        return;
+      }
+    }
+    renderSyncBar(); renderChips(); renderGrid();
+  }catch(err){
+    toast('Ошибка сети — попробуй ещё раз');
+  }finally{
+    btn.disabled = false;
+  }
 });
-document.getElementById('searchInput').addEventListener('input',e=>{state.q=e.target.value;renderGrid()});
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  state.theme=state.theme==='velvet'?'silk':'velvet';applyTheme();
+
+async function unbookMine(itemId){
+  const it = DATA.items.find(x => x.id === itemId);
+  if(!confirm('Снять твою бронь с «' + (it ? it.name : 'подарка') + '»?')) return;
+  try{
+    const freshRes = await fetch(DATA.api + '?_=' + Date.now(), { cache: 'no-store' });
+    const latest = freshRes.ok ? (parseRemote(await freshRes.text()).bookings || {}) : Object.assign({}, state.bookings);
+    delete latest[itemId];
+    await saveBookingsRemote(latest);
+    const mine = getLocalMine(); delete mine[itemId]; setLocalMine(mine);
+    renderSyncBar(); renderChips(); renderGrid();
+    toast('Бронь снята — подарок снова свободен');
+  }catch(err){
+    toast('Не удалось снять бронь — проверь интернет');
+  }
+}
+
+/* ---------- Events ---------- */
+document.getElementById('catChips').addEventListener('click', e=>{
+  const btn = e.target.closest('.chip'); if(!btn) return;
+  if(btn.dataset.mode){
+    state.mode = state.mode === btn.dataset.mode ? 'all' : btn.dataset.mode;
+    if(state.mode === 'prio') state.cat = 'Все';
+  }else{
+    state.cat = btn.dataset.cat;
+    if(state.mode === 'prio') state.mode = 'all';
+  }
+  renderChips(); renderGrid();
 });
-document.getElementById('grid').addEventListener('click',e=>{
-  const img=e.target.closest('[data-lb]');
+document.getElementById('searchInput').addEventListener('input', e=>{ state.q = e.target.value; renderGrid(); });
+document.getElementById('themeBtn').addEventListener('click', ()=>{
+  state.theme = state.theme === 'velvet' ? 'silk' : 'velvet'; applyTheme();
+});
+document.getElementById('syncBtn').addEventListener('click', ()=>fetchBookings(false));
+document.getElementById('grid').addEventListener('click', e=>{
+  const img = e.target.closest('[data-lb]');
   if(img){
-    document.getElementById('lbImg').src=img.dataset.lb;
-    document.getElementById('lbCap').textContent=img.dataset.cap;
+    document.getElementById('lbImg').src = img.dataset.lb;
+    document.getElementById('lbCap').textContent = img.dataset.cap;
     document.getElementById('lb').classList.add('open');
     return;
   }
-  const cp=e.target.closest('[data-copy]');
-  if(cp)copyText(cp.dataset.copy,'Скопировано: '+cp.dataset.copy.slice(0,48));
+  const cp = e.target.closest('[data-copy]');
+  if(cp){ copyText(cp.dataset.copy, 'Скопировано: ' + cp.dataset.copy.slice(0, 48)); return; }
+  const bk = e.target.closest('[data-book]');
+  if(bk){ openBookModal(bk.dataset.book, 'book'); return; }
+  const um = e.target.closest('[data-unbook-mine]');
+  if(um){ unbookMine(um.dataset.unbookMine); return; }
+  const up = e.target.closest('[data-unbook-pin]');
+  if(up){ openBookModal(up.dataset.unbookPin, 'unbook_pin'); return; }
 });
-function closeLb(){document.getElementById('lb').classList.remove('open')}
-document.getElementById('lbClose').addEventListener('click',closeLb);
-document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+document.getElementById('bmClose').addEventListener('click', closeBookModal);
+document.getElementById('bmCancel').addEventListener('click', closeBookModal);
+document.getElementById('bookModal').addEventListener('click', e=>{ if(e.target.id==='bookModal') closeBookModal(); });
+
+function closeLb(){ document.getElementById('lb').classList.remove('open'); }
+document.getElementById('lbClose').addEventListener('click', closeLb);
+document.getElementById('lb').addEventListener('click', e=>{ if(e.target.id==='lb') closeLb(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeLb(); closeBookModal(); }
+});
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) fetchBookings(true); });
 
 applyTheme();
+renderSyncBar();
 renderChips();
 renderGrid();
+fetchBookings(true);
 </script>
 </body>
 </html>

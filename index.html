@@ -461,7 +461,8 @@ function parseRemote(raw){
   if(!txt) return { bookings: {} };
   const clean = txt.startsWith('j=') ? txt.slice(2) : txt.replace(/=$/, '');
   try{
-    const obj = JSON.parse(clean);
+    let obj = JSON.parse(clean);
+    if(typeof obj === 'string') obj = JSON.parse(obj);
     return (obj && typeof obj === 'object' && obj.bookings) ? obj : { bookings: {} };
   }catch(e){
     return { bookings: {} };
@@ -486,9 +487,26 @@ async function fetchBookings(silent){
   renderGrid();
 }
 async function saveBookingsRemote(nextBookings){
-  const body = new URLSearchParams({ j: JSON.stringify({ bookings: nextBookings }) });
-  const res = await fetch(DATA.api, { method: 'POST', body });
-  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const payload = JSON.stringify({ bookings: nextBookings });
+  const bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(payload) : payload;
+  let ok = false;
+  let lastErr = null;
+  for(const ct of ['text/plain', 'application/json']){
+    try{
+      const res = await fetch(DATA.api, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': ct },
+        body: bytes
+      });
+      if(res.ok){ ok = true; break; }
+      lastErr = new Error('HTTP ' + res.status);
+    }catch(e){
+      lastErr = e;
+    }
+  }
+  if(!ok) throw (lastErr || new Error('Save failed'));
   state.bookings = nextBookings;
   state.online = true;
 }
